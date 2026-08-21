@@ -1,0 +1,52 @@
+{
+  "skill": "ch05-comprehensive",
+  "version": "0.1.0",
+  "source_book": "手把手教你读财报：财报是用来排除企业的 — 唐朝",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我综合看这份财报，三张表对得上吗？",
+      "expected_behavior": "应激活 ch05-comprehensive，做三表勾稽与综合排雷",
+      "notes": "综合阅读是第五章核心"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "拆解一下这家公司 ROE，是茅台模式还是银行模式？",
+      "expected_behavior": "应激活 ch05-comprehensive，做杜邦拆解与盈利模式判定",
+      "notes": "杜邦/ROE 模式属综合阅读"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "和同行比这家公司增长怎么样，份额有没有扩大？",
+      "expected_behavior": "应激活 ch05-comprehensive，做同业对比识别『鸭子未随水面上升』",
+      "notes": "同业对比属综合阅读第四步"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "看附注里关联交易公不公平，有没有利益输送？",
+      "expected_behavior": "不应激活本 skill，应激活 ch06-notes-equity",
+      "notes": "跨 skill 混淆诱饵：附注/关联交易属第六章"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我算下这笔买房贷款每月月供多少。",
+      "expected_behavior": "不应激活本 skill（与财报分析无关）",
+      "notes": "纯离题诱饵"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "只给了利润表，能不能帮我做综合阅读排雷？",
+      "expected_behavior": "可激活做利润表侧分析，但须声明缺资产负债表/现金流表无法完成三表勾稽",
+      "notes": "边界：综合阅读需三表齐全，单表只能做部分"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 1 条兄弟 skill 诱饵）+ 1 条 edge_case。"
+}

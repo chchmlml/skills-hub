@@ -1,0 +1,52 @@
+{
+  "skill": "ch03-income-statement",
+  "version": "0.1.0",
+  "source_book": "手把手教你读财报：财报是用来排除企业的 — 唐朝",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我分析这份利润表，净利润含金量怎么样？",
+      "expected_behavior": "应激活 ch03-income-statement，计算收现比与扣非占比",
+      "notes": "利润表核心场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "这家公司毛利率远高于同行，是不是有水分？",
+      "expected_behavior": "应激活 ch03-income-statement，核对毛利率红线",
+      "notes": "毛利率是第三章核心科目"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "扣非净利润和归母净利润差很多，帮我看看利润表。",
+      "expected_behavior": "应激活 ch03-income-statement，重述主业占比",
+      "notes": "扣非/归母均属利润表范围"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "看下现金流量表，经营现金流为什么远小于净利润？",
+      "expected_behavior": "不应激活本 skill，应激活 ch04-cash-flow",
+      "notes": "跨 skill 混淆诱饵：现金流属第四章"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "明天大盘会涨吗？帮我预测一下。",
+      "expected_behavior": "不应激活本 skill（与市场预测无关）",
+      "notes": "纯离题诱饵"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "利润表上营业外收入特别多，但公司说只是偶尔一次。",
+      "expected_behavior": "应激活并标记红线（利润主要靠营业外收支），但需多年观察后才下排除结论",
+      "notes": "边界：单年偶然 vs 多年持续，需谨慎措辞"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 1 条兄弟 skill 诱饵）+ 1 条 edge_case。"
+}

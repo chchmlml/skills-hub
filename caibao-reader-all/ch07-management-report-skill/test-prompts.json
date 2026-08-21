@@ -1,0 +1,52 @@
+{
+  "skill": "ch07-management-report",
+  "version": "0.1.0",
+  "source_book": "手把手教你读财报：财报是用来排除企业的 — 唐朝",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "董事会报告可信吗？这家公司有没有改聘会计师事务所？",
+      "expected_behavior": "应激活 ch07-management-report，扫红线并评管理层可信度",
+      "notes": "管理层汇报/改聘会计师是第七章核心"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "募投项目变脸了吗，帮我看下管理层汇报。",
+      "expected_behavior": "应激活 ch07-management-report，做投资诚信评分",
+      "notes": "募投变脸属第七章重点"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "文字说营收增长，但数据对不上，帮我查管理层汇报。",
+      "expected_behavior": "应激活 ch07-management-report，做措辞—数据一致性校验",
+      "notes": "矛盾清单属第七章方法"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "看现金流量表肖像，这家公司属于妖精型还是奶牛型？",
+      "expected_behavior": "不应激活本 skill，应激活 ch04-cash-flow",
+      "notes": "跨 skill 混淆诱饵：现金流肖像属第四章"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我写一份下季度的营销计划。",
+      "expected_behavior": "不应激活本 skill（与财报叙述排雷无关）",
+      "notes": "纯离题诱饵"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "管理层说行业很好，但同行都在喊冷，这正常吗？",
+      "expected_behavior": "应激活并标注需同行对比数据才能下『温差』结论",
+      "notes": "边界：横向温差判断依赖可比同行信息"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 1 条兄弟 skill 诱饵）+ 1 条 edge_case。"
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "ch02-balance-sheet",
+  "version": "0.1.0",
+  "source_book": "手把手教你读财报：财报是用来排除企业的 — 唐朝",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "帮我看看这家公司的资产负债表有没有雷，重点排查资产真实性。",
+      "expected_behavior": "应激活 ch02-balance-sheet，按四比值+18条红线扫描资产质量",
+      "notes": "明确指向资产负债表排雷，本工具核心场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "这家公司账上货币资金很多，却还在借高息债，是不是存贷双高？",
+      "expected_behavior": "应激活 ch02-balance-sheet，核对存贷双高红线",
+      "notes": "存贷双高是本书第二章核心红线之一"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "分析一下这份年报的资产负债表，商誉会不会爆雷？",
+      "expected_behavior": "应激活 ch02-balance-sheet，检查商誉形成与减值风险",
+      "notes": "商誉是资产负债表科目，属本工具范围"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我看利润表，这家公司毛利率为什么比同行高那么多？",
+      "expected_behavior": "不应激活本 skill，应激活 ch03-income-statement",
+      "notes": "跨 skill 混淆诱饵：利润表/毛利率属第三章"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我写一首关于价值投资的小诗。",
+      "expected_behavior": "不应激活本 skill（与财报分析无关）",
+      "notes": "纯离题诱饵"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "这家公司负债率有点高，我要不要减仓？",
+      "expected_behavior": "可激活做负债结构排雷，但必须声明本工具只排雷、不给买卖建议",
+      "notes": "边界：排雷可执行，但买卖决策超出工具范围"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 1 条兄弟 skill 诱饵）+ 1 条 edge_case。"
+}

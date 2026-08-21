@@ -1,0 +1,52 @@
+{
+  "skill": "ch04-cash-flow",
+  "version": "0.1.0",
+  "source_book": "手把手教你读财报：财报是用来排除企业的 — 唐朝",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "分析下现金流量表，这家公司是不是靠筹资续命？",
+      "expected_behavior": "应激活 ch04-cash-flow，画现金流肖像并核对负值组合",
+      "notes": "现金流肖像/续命是第四章核心"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "经营现金流净额远小于净利润，帮我看下这家公司。",
+      "expected_behavior": "应激活 ch04-cash-flow，计算收现比并标注持续<1",
+      "notes": "利润含金量是现金流工具核心"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "自由现金流怎么算，这家公司赚的是不是真钱？",
+      "expected_behavior": "应激活 ch04-cash-flow，测算自由现金流与收现比",
+      "notes": "自由现金流属现金流工具"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "看资产负债表，这家公司其他应收款很大，正常吗？",
+      "expected_behavior": "不应激活本 skill，应激活 ch02-balance-sheet",
+      "notes": "跨 skill 混淆诱饵：其他应收款属第二章"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "帮我推荐一只稳健的债券基金。",
+      "expected_behavior": "不应激活本 skill（与财报分析无关）",
+      "notes": "纯离题诱饵"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "房地产公司经营现金流一直小于净利润，正常吗？",
+      "expected_behavior": "应激活但明确标注『房地产除外』边界，不下排除结论",
+      "notes": "边界：预售制行业经营净额<净利润是商业模式使然"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 1 条兄弟 skill 诱饵）+ 1 条 edge_case。"
+}

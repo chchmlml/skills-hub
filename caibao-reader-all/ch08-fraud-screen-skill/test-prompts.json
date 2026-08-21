@@ -1,0 +1,52 @@
+{
+  "skill": "ch08-fraud-screen",
+  "version": "0.1.0",
+  "source_book": "手把手教你读财报：财报是用来排除企业的 — 唐朝",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "这家公司像不像造假，帮我做个财务欺诈排查。",
+      "expected_behavior": "应激活 ch08-fraud-screen，做跨表+财报外信号总排查并给风险评分",
+      "notes": "欺诈总排查是第八章核心"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "事反必妖，这家公司突然暴利又突然巨亏，查查有没有问题。",
+      "expected_behavior": "应激活 ch08-fraud-screen，按『事反必妖』定基调并查收入/费用/现金流",
+      "notes": "事反必妖是第八章总思路"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "财务欺诈风险高吗，这家公司有没有暴雷前兆？",
+      "expected_behavior": "应激活 ch08-fraud-screen，输出红线命中清单与排除结论",
+      "notes": "暴雷前兆属欺诈排查"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "看资产负债表，这家公司在建工程迟迟不转固，正常吗？",
+      "expected_behavior": "不应激活本 skill（优先 ch02-balance-sheet 做单章科目定位），本工具做总判定时引用",
+      "notes": "跨 skill 混淆诱饵：单章科目问题先用对应章工具"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "今天国际油价是多少？",
+      "expected_behavior": "不应激活本 skill（与财报分析无关）",
+      "notes": "纯离题诱饵"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "这家公司毛利率很高，但存货周转率也高，正常吗？",
+      "expected_behavior": "应激活但说明『存货周转下降+毛利上升』才是强造假信号，本例不构成该硬红线",
+      "notes": "边界：需反向搭配才触发硬红线，避免误伤高效企业"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger（含 1 条兄弟 skill 诱饵）+ 1 条 edge_case。"
+}
