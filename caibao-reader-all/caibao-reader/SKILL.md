@@ -15,7 +15,7 @@ related_skills: [ch02-balance-sheet-skill, ch03-income-statement-skill, ch04-cas
 
 本编排器本身不重复各章细节——细节在各组件 skill 里。你只负责**解析财报、决定跑全链还是单章、按序激活组件、收集每环结论、组装最终报告**。
 
-> 共享知识库在 `references/`：术语表 `glossary.md`、整书理解 `book-overview.md`、跨章红线总索引 `red-lines-index.md`、统一报告模板 `report-template.md`、各章索引 `chapter-index.md`。排雷遇到不确定的术语先查 `glossary.md`。
+> 共享知识库在 `references/`：术语表 `glossary.md`、整书理解 `book-overview.md`、跨章红线总索引 `red-lines-index.md`、统一报告模板 `report-template.md`、各章索引 `chapter-index.md`、现金流肖像判定表 `cash-flow-portraits.md`。排雷遇到不确定的术语先查 `glossary.md`；判定企业现金流肖像时查 `cash-flow-portraits.md`。
 
 ---
 
