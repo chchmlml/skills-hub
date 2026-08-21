@@ -58,6 +58,24 @@ def verdict_of(text: str, dimension: str) -> str:
     return "保留"
 
 
+def cashflow_portrait(text: str) -> tuple[str, str]:
+    """Extract the 现金流肖像 (name + description) from the ch04 output.
+
+    Schema produced by references/ch04_cash_flow.md:
+        - 现金流肖像：<名称> ，说明：<...>
+    """
+    block = extract_block(text, "现金流量表") or text
+    m = re.search(r"现金流肖像[：:]\s*(.+)", block)
+    if not m:
+        return "", ""
+    val = m.group(1).strip().rstrip("。")
+    # Split into name and the 说明 part when present.
+    m2 = re.search(r"^(.+?)\s*[，,]\s*说明[：:]\s*(.+)$", val)
+    if m2:
+        return m2.group(1).strip(), m2.group(2).strip()
+    return val, ""
+
+
 def count_redflags(text: str, dimension: str):
     block = extract_block(text, dimension) or text
     # Isolate the 红旗信号 region.
@@ -104,6 +122,7 @@ def main() -> None:
     res_dir = Path(args.results)
     blocks, verdicts, rows_all = [], [], []
     totals = [0, 0, 0]
+    cf_name, cf_desc = "", ""
     for key, dim in DIMS:
         f = res_dir / f"{key}.md"
         if not f.exists():
@@ -118,6 +137,8 @@ def main() -> None:
             blk = text.strip()
         blocks.append(blk)
         verdicts.append(verdict_of(text, dim))
+        if key == "ch04":
+            cf_name, cf_desc = cashflow_portrait(text)
         (h, m, l), rows = count_redflags(text, dim)
         totals[0] += h
         totals[1] += m
@@ -137,6 +158,11 @@ def main() -> None:
     lines.append("## 一、执行摘要\n")
     lines.append(f"- **总结论**：`{overall}`")
     lines.append(f"- **红旗统计**：高危 {totals[0]} 条 ｜ 中危 {totals[1]} 条 ｜ 低危 {totals[2]} 条")
+    if cf_name:
+        cf_line = f"- **现金流肖像**：`{cf_name}`"
+        if cf_desc:
+            cf_line += f" — {cf_desc}"
+        lines.append(cf_line)
     lines.append("")
     lines.append("## 二、七维度分项分析\n")
     for blk in blocks:

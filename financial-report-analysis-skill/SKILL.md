@@ -96,6 +96,7 @@ python3 scripts/aggregate.py --results results --out consolidated_report.md
 
 ### 步骤 5 — 交付
 输出 `consolidated_report.md`（或直接在对话中呈现），结构见 `assets/report_template.md`：执行摘要 → 七维度分项 → 红旗汇总表 → 综合结论与排除建议。
+**执行摘要必须包含「现金流肖像」一项**（来自第四章 ch04 子分析：老唐 8 种肖像之一 + 经营/投/筹正负组合说明），`scripts/aggregate.py` 已自动从 ch04 输出中提取并放入摘要。
 必须给一句明确的总判断（排除 / 关注 / 保留）及至少 3 条可验证的后续动作。
 
 ## 质量与边界
